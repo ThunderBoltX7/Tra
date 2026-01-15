@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracelt - Item Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <h1 class="logo">Tracelt</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/add">Add Item</a></li>
+                <li><a href="/search">Search</a></li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle">🌙</button>
+        </div>
+    </nav>
+    <main class="container">
+        <div class="details">
+            <div>
+                {% if item[4] %}
+                <img src="{{ url_for('static', filename='uploads/' + item[4]) }}" alt="Item image">
+                {% else %}
+                <div class="no-image">No Image</div>
+                {% endif %}
+            </div>
+            <div>
+                <h2>{{ item[1] }}</h2>
+                <span class="badge type-badge {{ item[3].lower() }}">{{ item[3] }}</span>
+                <span class="badge status-badge {{ item[10].lower() }}">{{ item[10] }}</span>
+                <p><strong>Description:</strong> {{ item[2] }}</p>
+                {% if item[5] %}
+                <p><strong>Place:</strong> {{ item[5] }}</p>
+                {% endif %}
+                {% if item[6] %}
+                <p><strong>Date:</strong> {{ item[6] }}</p>
+                {% endif %}
+                <p><strong>Contact:</strong> {{ item[7] }}</p>
+                {% if item[3] == 'Sale' %}
+                <p><strong>Price:</strong> ${{ "%.2f"|format(item[8]) }}</p>
+                <p><strong>Condition:</strong> {{ item[9] }}</p>
+                {% endif %}
+                {% if item[11] %}
+                <p><strong>Time to Meet:</strong> {{ item[11] }}</p>
+                {% endif %}
+                {% if item[12] %}
+                <p><strong>Where to Meet:</strong> {{ item[12] }}</p>
+                {% endif %}
+                {% if item[10] == 'Available' %}
+                <form method="POST" action="/update_status/{{ item[0] }}">
+                    <label for="status">Update Status:</label>
+                    <select name="status" id="status">
+                        <option value="Sold" {% if item[3] == 'Sale' %}selected{% endif %}>Sold</option>
+                        <option value="Returned">Returned</option>
+                    </select>
+                    <button type="submit" class="btn">Update</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+    <footer>
+        Developed by Mayank Ojha
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
